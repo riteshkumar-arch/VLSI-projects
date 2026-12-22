@@ -1,0 +1,197 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog SPI/rtl/spi_slave.v; hierarchy -top spi_slave; proc; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: SPI/rtl/spi_slave.v
+Parsing Verilog input from `SPI/rtl/spi_slave.v' to AST representation.
+Warning: Yosys has only limited support for tri-state logic at the moment. (SPI/rtl/spi_slave.v:21)
+Generating RTLIL representation for module `\spi_slave'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \spi_slave
+
+2.2. Analyzing design hierarchy..
+Top module:  \spi_slave
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$SPI/rtl/spi_slave.v:24$5 in module spi_slave.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+Found async reset \ss in `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+     1/4: $0\rx_shift[7:0]
+     2/4: $0\done[0:0]
+     3/4: $0\bit_count[3:0]
+     4/4: $0\data_out[7:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\spi_slave.\data_out' using process `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+Warning: Complex async reset for dff `\data_out'.
+  created $dffsr cell `$procdff$27' with positive edge clock and multiple level-sensitive resets.
+Creating register for signal `\spi_slave.\done' using process `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+  created $adff cell `$procdff$30' with positive edge clock and positive level reset.
+Creating register for signal `\spi_slave.\rx_shift' using process `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+  created $adff cell `$procdff$33' with positive edge clock and positive level reset.
+Creating register for signal `\spi_slave.\bit_count' using process `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+  created $adff cell `$procdff$36' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+Removing empty process `spi_slave.$proc$SPI/rtl/spi_slave.v:24$5'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_slave.
+<suppressed ~3 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_slave.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_slave'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_slave.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_slave'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$36 ($adff) from module spi_slave (D = $add$SPI/rtl/spi_slave.v:50$8_Y, Q = \bit_count).
+Adding EN signal on $procdff$27 ($dffsr) from module spi_slave (D = { \rx_shift [6:0] \mosi }, Q = \data_out).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_slave..
+Removed 3 unused cells and 14 unused wires.
+<suppressed ~4 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_slave.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \spi_slave.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\spi_slave'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \spi_slave..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module spi_slave.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module spi_slave...
+Warning: found logic loop in module spi_slave:
+    cell $auto$proc_dff.cc:74:gen_dffsr_complex$15 ($mux)
+      B[0] --> Y[0]
+    cell $auto$proc_dff.cc:74:gen_dffsr_complex$21 ($mux)
+      A[0] --> Y[0]
+    cell $auto$ff.cc:266:slice$38 ($dffsre) source: SPI/rtl/spi_slave.v:24.5-53.8
+      SET[0] --> Q[0]
+    wire \data_out [0] source: SPI/rtl/spi_slave.v:12.22-12.30
+Warning: found logic loop in module spi_slave:
+    cell $auto$proc_dff.cc:77:gen_dffsr_complex$17 ($not)
+      A[0] --> Y[0]
+    cell $auto$proc_dff.cc:78:gen_dffsr_complex$19 ($mux)
+      B[0] --> Y[0]
+    cell $auto$proc_dff.cc:78:gen_dffsr_complex$25 ($mux)
+      A[0] --> Y[0]
+    cell $auto$ff.cc:266:slice$38 ($dffsre) source: SPI/rtl/spi_slave.v:24.5-53.8
+      CLR[0] --> Q[0]
+    wire \data_out [0] source: SPI/rtl/spi_slave.v:12.22-12.30
+Found and reported 2 problems.
+
+6. Printing statistics.
+
+=== spi_slave ===
+
+   Number of wires:                 22
+   Number of wire bits:            115
+   Number of public wires:          10
+   Number of public wire bits:      34
+   Number of ports:                  8
+   Number of port bits:             22
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 17
+     $add                            1
+     $adff                           2
+     $adffe                          1
+     $dffsre                         1
+     $eq                             1
+     $lt                             1
+     $mux                            6
+     $not                            1
+     $reduce_or                      1
+     $shiftx                         1
+     $sub                            1
+
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: 04397d3d39, CPU: user 0.01s system 0.01s, MEM: 14.05 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 33% 4x opt_expr (0 sec), 16% 2x opt_clean (0 sec), ...
