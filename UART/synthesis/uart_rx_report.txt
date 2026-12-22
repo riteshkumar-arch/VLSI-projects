@@ -1,0 +1,267 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog UART/rtl/uart_rx.v; hierarchy -top uart_rx; proc; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: UART/rtl/uart_rx.v
+Parsing Verilog input from `UART/rtl/uart_rx.v' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \uart_rx
+
+2.2. Analyzing design hierarchy..
+Top module:  \uart_rx
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$UART/rtl/uart_rx.v:38$4 in module uart_rx.
+Marked 7 switch rules as full_case in process $proc$UART/rtl/uart_rx.v:38$4 in module uart_rx.
+Marked 1 switch rules as full_case in process $proc$UART/rtl/uart_rx.v:27$2 in module uart_rx.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 3 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+Found async reset \rst in `\uart_rx.$proc$UART/rtl/uart_rx.v:27$2'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+     1/11: $3$lookahead\rx_data$3[7:0]$17
+     2/11: $3$bitselwrite$pos$UART/rtl/uart_rx.v:78$1[3:0]$16
+     3/11: $0\clk_count[15:0]
+     4/11: $2$lookahead\rx_data$3[7:0]$10
+     5/11: $2$bitselwrite$pos$UART/rtl/uart_rx.v:78$1[3:0]$9
+     6/11: $1$lookahead\rx_data$3[7:0]$8
+     7/11: $1$bitselwrite$pos$UART/rtl/uart_rx.v:78$1[3:0]$7
+     8/11: $0\rx_done[0:0]
+     9/11: $0\bit_index[3:0]
+    10/11: $0\state[1:0]
+    11/11: $0\data_out[7:0]
+Creating decoders for process `\uart_rx.$proc$UART/rtl/uart_rx.v:27$2'.
+     1/2: $0\rx_sync[0:0]
+     2/2: $0\rx_meta[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\uart_rx.\data_out' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$110' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\rx_done' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$113' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\state' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$116' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\clk_count' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$119' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\bit_index' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$122' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\rx_data' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$125' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.$bitselwrite$pos$UART/rtl/uart_rx.v:78$1' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$128' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.$lookahead\rx_data$3' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+  created $adff cell `$procdff$131' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\rx_meta' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:27$2'.
+  created $adff cell `$procdff$134' with positive edge clock and positive level reset.
+Creating register for signal `\uart_rx.\rx_sync' using process `\uart_rx.$proc$UART/rtl/uart_rx.v:27$2'.
+  created $adff cell `$procdff$137' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+Removing empty process `uart_rx.$proc$UART/rtl/uart_rx.v:38$4'.
+Removing empty process `uart_rx.$proc$UART/rtl/uart_rx.v:27$2'.
+Cleaned up 7 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_rx.
+<suppressed ~19 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_rx.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_rx'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/5 on $pmux $procmux$61.
+    dead port 2/5 on $pmux $procmux$61.
+    dead port 3/5 on $pmux $procmux$61.
+    dead port 4/5 on $pmux $procmux$61.
+    dead port 5/5 on $pmux $procmux$61.
+    dead port 1/2 on $mux $procmux$40.
+    dead port 2/2 on $mux $procmux$40.
+    dead port 1/2 on $mux $procmux$38.
+    dead port 2/2 on $mux $procmux$38.
+    dead port 2/2 on $mux $procmux$34.
+Removed 10 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_rx.
+    New ctrl vector for $pmux cell $procmux$56: { $procmux$92_CMP $auto$opt_reduce.cc:137:opt_pmux$139 }
+  Optimizing cells in module \uart_rx.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_rx'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$122 ($adff) from module uart_rx (D = $procmux$78_Y, Q = \bit_index).
+Adding EN signal on $procdff$110 ($adff) from module uart_rx (D = \rx_data, Q = \data_out).
+Adding EN signal on $procdff$116 ($adff) from module uart_rx (D = $procmux$84_Y, Q = \state).
+Adding EN signal on $procdff$125 ($adff) from module uart_rx (D = $procmux$56_Y, Q = \rx_data).
+Setting constant 1-bit at position 0 on $procdff$128 ($adff) from module uart_rx.
+Setting constant 1-bit at position 1 on $procdff$128 ($adff) from module uart_rx.
+Setting constant 1-bit at position 2 on $procdff$128 ($adff) from module uart_rx.
+Setting constant 1-bit at position 3 on $procdff$128 ($adff) from module uart_rx.
+Setting constant 1-bit at position 0 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 1 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 2 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 3 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 4 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 5 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 6 on $procdff$131 ($adff) from module uart_rx.
+Setting constant 1-bit at position 7 on $procdff$131 ($adff) from module uart_rx.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_rx..
+Removed 3 unused cells and 74 unused wires.
+<suppressed ~4 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_rx.
+<suppressed ~3 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_rx.
+    New ctrl vector for $pmux cell $procmux$45: { $procmux$102_CMP $procmux$54_CMP $auto$opt_reduce.cc:137:opt_pmux$175 }
+    New ctrl vector for $pmux cell $procmux$56: $procmux$35_CMP
+  Optimizing cells in module \uart_rx.
+Performed a total of 2 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_rx'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_rx..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_rx.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_rx.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_rx'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_rx..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_rx.
+
+4.23. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module uart_rx...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== uart_rx ===
+
+   Number of wires:                 58
+   Number of wire bits:            267
+   Number of public wires:          11
+   Number of public wire bits:      44
+   Number of ports:                  5
+   Number of port bits:             12
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 55
+     $add                            2
+     $adff                           4
+     $adffe                          4
+     $and                            1
+     $eq                             5
+     $logic_not                      1
+     $lt                             1
+     $mux                           14
+     $ne                             6
+     $neg                            1
+     $not                            2
+     $or                             1
+     $pmux                           3
+     $reduce_and                     4
+     $reduce_bool                    2
+     $reduce_or                      2
+     $shift                          2
+
+End of script. Logfile hash: 3e8a86cf01, CPU: user 0.01s system 0.00s, MEM: 14.11 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 28% 5x opt_expr (0 sec), 16% 3x opt_clean (0 sec), ...
