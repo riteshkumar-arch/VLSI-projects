@@ -1,0 +1,70 @@
+$date
+	Wed Dec  2 17:01:32 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_alu $end
+$var wire 8 ! result [7:0] $end
+$var reg 8 " A [7:0] $end
+$var reg 8 # B [7:0] $end
+$var reg 3 $ opcode [2:0] $end
+$scope module uut $end
+$var wire 8 % A [7:0] $end
+$var wire 8 & B [7:0] $end
+$var wire 3 ' opcode [2:0] $end
+$var reg 8 ( result [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1111 (
+b0 '
+b101 &
+b1010 %
+b0 $
+b101 #
+b1010 "
+b1111 !
+$end
+#10000
+b101 !
+b101 (
+b1 $
+b1 '
+#20000
+b0 !
+b0 (
+b10 $
+b10 '
+#30000
+b1111 !
+b1111 (
+b11 $
+b11 '
+#40000
+b100 $
+b100 '
+#50000
+b11110101 !
+b11110101 (
+b101 $
+b101 '
+#60000
+b10100 !
+b10100 (
+b110 $
+b110 '
+#70000
+b101 !
+b101 (
+b111 $
+b111 '
+#80000
