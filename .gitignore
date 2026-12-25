@@ -1,0 +1,19 @@
+# Verilator generated files
+simulation/
+obj_dir/
+
+# Compiled files
+*.o
+*.a
+*.d
+*.mk
+*.vcd
+
+# Temporary files
+*.log
+*.tmp
+
+# Editor files
+*.swp
+*~
+
